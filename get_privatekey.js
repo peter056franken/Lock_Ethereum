@@ -12,7 +12,7 @@ import { HDNodeWallet, Mnemonic } from "ethers";
 
 // 1) Put your 12 words here, separated by single spaces.
 const SEED_PHRASE = "";
-
+ 
 // 2) How many MetaMask accounts to show (Account 1, Account 2, ...).
 const ACCOUNT_COUNT = 3;
 
