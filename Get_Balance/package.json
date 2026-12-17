@@ -9,7 +9,8 @@
   "devDependencies": {},
   "scripts": {
     "start": "node --env-file=.env ether_PrivateKey.js",
-    "restart": "node ether_balance.js"
+    "etherBalance": "node ether_balance.js",
+    "tokenBalance" :"node --env-file=.env ether_tokenBalance.js"
   },
   "keywords": [],
   "author": "",
