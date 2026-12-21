@@ -72,6 +72,7 @@ export async function getTokenInfo(walletAddress, tokenAddress) {
         balance: formatUnits(balance, decimals),
         symbol,
         name,
+        decimals,
     }
 }
 

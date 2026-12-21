@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { isAddress} from "viem";
+import { isAddress ,parseUnits} from "viem";
 import { getTokenInfo ,walletClient } from "../lib/viem";
 import { tokenAbi } from "../lib/tokenAbi";
 
@@ -13,8 +13,7 @@ export default function User({ walletAddress }) {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const [refreshKey, setRefreshKey] = useState(0);
-    const [amount ,setAmount] = useState(0)
-    const [time, setTime] = useState(0)
+    const [decimals , setDecimals] = useState(0)
     const [sendAddress , setSendAddress] = useState("")
     const [value, setValue] = useState("")
     
@@ -59,6 +58,7 @@ export default function User({ walletAddress }) {
                 setBalance(result.balance);
                 setSymbol(result.symbol);
                 setName(result.name);
+                setDecimals(result.decimals)
                 setError("");
             } catch (err) {
                 if (checkRequest) return;
@@ -92,11 +92,11 @@ export default function User({ walletAddress }) {
     }
     async function handleTransfer(){
         await walletClient.writeContract({
-            address : tokenAddress,
+            address : activeTokenAddress,
             abi : tokenAbi,
             functionName : "transfer",
-            args :[sendAddress , value],
-            walletAddress,
+            args :[sendAddress ,parseUnits(value, decimals)],
+            account : walletAddress,
 
         })
     }
