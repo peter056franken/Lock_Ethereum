@@ -16,10 +16,11 @@ contract Lock is Ownable {
 
     mapping(address => lockedAccount) private locked;
     bool private isPause = false;
-    uint256 private totalLokedBalance;
+    uint256 private totalLockedBalance;
 
     
     event Locked(address indexed user, uint256 amount);
+    event UnLocked(address indexed user, uint256 amount);
 
     constructor(address tokenAddress) Ownable(msg.sender){
         token = IERC20(tokenAddress);
@@ -32,23 +33,25 @@ contract Lock is Ownable {
 
     function lock(uint256 amount, uint256 duration) external whenNotPause {
         require(amount > 0, "Invalid amount of token");
-        require(locked[msg.sender].balance == 0, "Already have loked token");
+        require(locked[msg.sender].balance == 0, "Already have locked token");
         locked[msg.sender].balance = amount;
         locked[msg.sender].lockedTime = block.timestamp;
         locked[msg.sender].duration = duration;
 
         require(token.transferFrom(msg.sender, address(this), amount ), "Lock failed");
-        totalLokedBalance += amount;
+        totalLockedBalance += amount;
 
         emit Locked(msg.sender, amount);
     }
 
     function unLock() external whenNotPause {
-        require(locked[msg.sender].balance > 0, "Nothing loked");
+        require(locked[msg.sender].balance > 0, "Nothing locked");
         require(block.timestamp - locked[msg.sender].lockedTime > locked[msg.sender].duration, "Still locked");
         require(token.transfer(msg.sender, locked[msg.sender].balance), "Transfer failed");
-        totalLokedBalance -= locked[msg.sender].balance;
+        totalLockedBalance -= locked[msg.sender].balance;
         delete locked[msg.sender];
+
+        emit UnLocked(msg.sender, amount);
     }
 
     function lockAccount(address user) external view returns (lockedAccount memory){
@@ -69,6 +72,6 @@ contract Lock is Ownable {
     }
 
     function totalBalance() external onlyOwner view returns (uint256) {
-        return totalLokedBalance;
+        return totalLockedBalance;
     }
 }
