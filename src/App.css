@@ -1,0 +1,368 @@
+/* MyTokenBank — polished Web3 dashboard */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #edf2ff;
+  background: #080d18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #080d18;
+  --panel: rgba(17, 26, 45, 0.88);
+  --panel-soft: rgba(25, 37, 61, 0.72);
+  --border: rgba(148, 163, 184, 0.16);
+  --muted: #91a0ba;
+  --text: #edf2ff;
+  --purple: #8b7cff;
+  --blue: #5ba8ff;
+  --green: #48d6a0;
+  --danger: #ff7189;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(91, 91, 220, 0.18), transparent 36rem),
+    radial-gradient(ellipse at 90% 12%, rgba(40, 144, 210, 0.13), transparent 32rem),
+    linear-gradient(145deg, #0a1020 0%, #080d18 55%, #0b1221 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select,
+input {
+  outline: none;
+}
+
+::selection {
+  color: #fff;
+  background: rgba(139, 124, 255, 0.45);
+}
+
+#root {
+  min-height: 100vh;
+  padding: 38px 24px 64px;
+}
+
+.app {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+/* Header */
+.app > header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4px 2px 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.app > header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  background: linear-gradient(100deg, #ffffff 10%, #b9b0ff 58%, #83c7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reown / AppKit wallet button */
+appkit-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+/* Wrong-network button is directly inside .app */
+.app > button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: auto;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 184, 107, 0.35);
+  border-radius: 12px;
+  color: #ffd39d;
+  background: rgba(164, 93, 32, 0.16);
+  cursor: pointer;
+}
+
+/* Cards */
+.app > section {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(20, 30, 51, 0.94), rgba(13, 21, 37, 0.94));
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(14px);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.app > section:hover {
+  border-color: rgba(139, 124, 255, 0.32);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25), 0 0 28px rgba(100, 91, 220, 0.06);
+}
+
+.app > section h2 {
+  margin: 0 0 21px;
+  color: #f4f6ff;
+  font-size: 1.13rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.app > section h2::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 19px;
+  margin: 0 11px -4px 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--purple), var(--blue));
+}
+
+/* Token selector / token information card */
+.app > section:first-of-type select,
+.app > section:first-of-type input {
+  margin-bottom: 14px;
+}
+
+.app select,
+.app input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  color: #edf2ff;
+  background: rgba(5, 11, 23, 0.62);
+  font-size: 0.94rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.app select {
+  cursor: pointer;
+}
+
+.app select option {
+  color: #edf2ff;
+  background: #111a2d;
+}
+
+.app input::placeholder {
+  color: #74839e;
+}
+
+.app input:focus,
+.app select:focus {
+  border-color: rgba(139, 124, 255, 0.8);
+  background: rgba(9, 16, 32, 0.95);
+  box-shadow: 0 0 0 3px rgba(139, 124, 255, 0.13);
+}
+
+.app > section:first-of-type p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 0;
+  padding: 13px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 11px;
+  color: var(--muted);
+  background: rgba(5, 11, 23, 0.36);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.app > section:first-of-type p:last-child {
+  color: #aebcff;
+  background: linear-gradient(100deg, rgba(109, 93, 255, 0.12), rgba(53, 151, 255, 0.08));
+  border-color: rgba(139, 124, 255, 0.2);
+}
+
+.app > section:first-of-type p:last-child::first-letter {
+  color: #fff;
+}
+
+/* Forms */
+.app form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 0.62fr);
+  gap: 12px;
+}
+
+.app form input {
+  min-height: 50px;
+}
+
+.app form button,
+.app > section button {
+  min-height: 49px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(105deg, #7667f5, #4d91ef);
+  box-shadow: 0 8px 20px rgba(91, 112, 235, 0.2);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.app form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-width: 132px;
+}
+
+.app form button:hover:not(:disabled),
+.app > section button:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 11px 24px rgba(91, 112, 235, 0.3);
+}
+
+.app form button:active:not(:disabled),
+.app > section button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.app form button:disabled,
+.app > section button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Mint card uses the same form styling; keep amount and recipient readable */
+.app > section:nth-of-type(3) form {
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 0.62fr);
+}
+
+/* Transaction status spans full dashboard width */
+.app > section:last-of-type {
+  grid-column: 1 / -1;
+}
+
+.app > section:last-of-type p {
+  margin: 10px 0;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: #cbd5e1;
+  background: rgba(5, 11, 23, 0.42);
+  overflow-wrap: anywhere;
+}
+
+.app > section:last-of-type a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 1px solid rgba(91, 168, 255, 0.3);
+  border-radius: 11px;
+  color: #9bcaff;
+  background: rgba(55, 132, 219, 0.12);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.app > section:last-of-type a:hover {
+  border-color: rgba(91, 168, 255, 0.65);
+  background: rgba(55, 132, 219, 0.2);
+}
+
+/* Responsive layout */
+@media (max-width: 760px) {
+  #root {
+    padding: 24px 16px 42px;
+  }
+
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .app > header {
+    padding-bottom: 18px;
+  }
+
+  .app > section,
+  .app > section:last-of-type,
+  .app > button {
+    grid-column: 1;
+  }
+
+  .app > section {
+    padding: 21px;
+    border-radius: 17px;
+  }
+}
+
+@media (max-width: 440px) {
+  #root {
+    padding: 18px 12px 32px;
+  }
+
+  .app > header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .app > section {
+    padding: 18px;
+  }
+
+  .app form,
+  .app > section:nth-of-type(3) form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app form button {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .app > section:first-of-type p {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}

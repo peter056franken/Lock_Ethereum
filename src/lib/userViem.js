@@ -1,4 +1,4 @@
-import { createPublicClient, createWalletClient, custom, http, fallback, isAddress, getAddress } from "viem";
+import { createPublicClient, createWalletClient, custom, http, fallback, getAddress } from "viem";
 import { sepolia } from "viem/chains";
 import { tokenAbi, lockAbi } from "./tokenAbi";
 
