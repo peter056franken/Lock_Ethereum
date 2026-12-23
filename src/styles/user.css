@@ -1,0 +1,186 @@
+.user-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.lock-form {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 28px;
+    background: #151d30;
+    border: 1px solid #253047;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.lock-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #818cf8;
+}
+
+.lock-header h2 {
+    margin: 0;
+    color: #f1f5f9;
+    font-size: 22px;
+}
+
+.lock-description {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.lock-form label {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.input-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.input-label span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0b1020;
+    border: 1px solid #293247;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 10px 0 24px;
+}
+
+.input-box:focus-within {
+    border-color: #818cf8;
+}
+
+.input-box input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f1f5f9;
+    font-size: 22px;
+}
+
+.input-box span {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.max-button {
+    border: none;
+    background: #252c4d;
+    color: #a5b4fc;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.duration-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.duration-buttons button {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.duration-buttons button:hover:not(:disabled) {
+    background: #252c4d;
+    border-color: #818cf8;
+    color: #a5b4fc;
+}
+
+.action-button.MuiButton-root {
+    width: 100%;
+    height: 50px;
+    background: #6366f1;
+    color: #ffffff;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: none;   
+    box-shadow: none;
+}
+
+.action-button.MuiButton-root:hover {
+    background: #4f46e5;
+    box-shadow: none;
+}
+
+.action-button.MuiButton-root.Mui-disabled {
+    background: #353c55;
+    color: #94a3b8;
+}
+
+.action-button.MuiButton-root.MuiButton-loading {
+    color: transparent;
+}
+
+.action-button .MuiButton-loadingIndicator {
+    color: #ffffff;
+}
+.lock-form button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.transaction-message,
+.transaction-error {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.transaction-message {
+    background: #052e16;
+    color: #4ade80;
+    border: 1px solid #166534;
+}
+
+.transaction-error {
+    background: #450a0a;
+    color: #f87171;
+    border: 1px solid #991b1b;
+}
+
+@media (max-width: 600px) {
+    .lock-form {
+        padding: 18px;
+    }
+
+    .input-box input {
+        font-size: 18px;
+    }
+
+    .duration-buttons {
+        gap: 6px;
+    }
+}
