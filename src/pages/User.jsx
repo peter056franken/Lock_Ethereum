@@ -13,16 +13,13 @@ import {
 } from "../lib/userViem";
 
 
-// 고정된 토큰 정보
 const TOKEN_ADDRESS = import.meta.env.VITE_TOKEN_ADDRESS;
 const TOKEN_SYMBOL = "TOKEN";
 const TOKEN_DECIMALS = 18;
 
-
 function getErrorMessage(err) {
     return err?.shortMessage || err?.message || "Unknown error.";
 }
-
 
 export default function User({ walletAddress }) {
     return (
@@ -33,83 +30,49 @@ export default function User({ walletAddress }) {
     );
 }
 
-
 function UserContent({ walletAddress }) {
 
     const [balance, setBalance] = useState(null);
     const [vault, setVault] = useState(null);
-
     const [lockAmount, setLockAmount] = useState("");
     const [lockTime, setLockTime] = useState("");
-
     const [isLoading, setIsLoading] = useState(false);
-
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
     const [balanceError, setBalanceError] = useState("");
     const [vaultError, setVaultError] = useState("");
 
-
-    // ========================================
-    // Token Balance - 5초마다 조회
-    // ========================================
-
     useEffect(() => {
-
         if (!walletAddress || !TOKEN_ADDRESS || isLoading) return;
-
         let stopped = false;
         let timer;
-
         async function loadBalance() {
-
             try {
-
-                const newBalance = await getTokenBalance(
-                    walletAddress,
-                    TOKEN_ADDRESS
-                );
-
+                const newBalance = await getTokenBalance( walletAddress, TOKEN_ADDRESS );
                 if (!stopped) {
                     setBalance(newBalance);
                     setBalanceError("");
                 }
-
             } catch (err) {
-
                 if (!stopped) {
                     setBalance(null);
                     setBalanceError(getErrorMessage(err));
                 }
-
             } finally {
-
                 if (!stopped) {
                     timer = setTimeout(loadBalance, 5000);
                 }
-
             }
-
         }
-
         loadBalance();
-
         return () => {
             stopped = true;
             clearTimeout(timer);
         };
-
     }, [walletAddress, isLoading]);
 
-
-    // ========================================
-    // Vault Information
-    // ========================================
-
     useEffect(() => {
-
         if (!walletAddress || !TOKEN_ADDRESS || isLoading) return;
-
         let stopped = false;
         let timer;
 
@@ -146,7 +109,6 @@ function UserContent({ walletAddress }) {
 
                 setVaultError("");
 
-                // Unlock 가능 시간에 Vault 정보 다시 조회
                 if (locked.balance > 0n && time <= locked.unlockTime) {
 
                     const remaining = locked.unlockTime - time + 1n;
@@ -186,19 +148,10 @@ function UserContent({ walletAddress }) {
     }, [walletAddress, isLoading]);
 
 
-    // ========================================
-    // Vault Status
-    // ========================================
-
     const vaultReady = vault !== null && !vaultError;
 
     const isLocked =
         vaultReady && vault.locked.balance > 0n;
-
-
-    // ========================================
-    // Lock Amount
-    // ========================================
 
     let amount = 0n;
 
@@ -225,22 +178,11 @@ function UserContent({ walletAddress }) {
 
     }
 
-
-    // ========================================
-    // Lock Duration
-    // ========================================
-
     let duration = 0n;
 
     if (/^\d+$/.test(lockTime)) {
         duration = BigInt(lockTime);
     }
-
-
-    // ========================================
-    // Button Status
-    // ========================================
-
     let buttonName = "Lock";
     let disableButton = true;
 
@@ -278,11 +220,6 @@ function UserContent({ walletAddress }) {
         }
 
     }
-
-
-    // ========================================
-    // Transaction
-    // ========================================
 
     async function handleButton() {
 
@@ -350,11 +287,6 @@ function UserContent({ walletAddress }) {
         }
 
     }
-
-
-    // ========================================
-    // UI
-    // ========================================
 
     if (!walletAddress) {
         return <p>Please connect your wallet.</p>;

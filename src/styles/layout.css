@@ -28,7 +28,7 @@
 
 .logo h2 {
     margin: 0;
-    font-size: 34px;
+    font-size: 30px;
     color: #ffffff;
 }
 
@@ -93,15 +93,15 @@
     align-items: center;
     justify-content: space-between;
     min-height: 88px;
-    padding: 16px 32px;
+    padding: 32px 30px;
     border-bottom: 1px solid #253047;
     background: #111827;
 }
 .header-title h1 {
     font-style: inherit;
     color: rgb(132, 31, 68);
-    margin: 0 0 6px;
-    font-size: 34px;
+    margin: 0 0 25px;
+    font-size: 50px;
 }
 .header-title h2 {
     margin: 0 0 6px;

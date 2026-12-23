@@ -1,0 +1,17 @@
+@font-face {
+    font-family: "Niamey";
+    src: url("../assets/fonts/Niamey.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "RedHatDisplay";
+    src: url("../assets/fonts/RedHadDisplay.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "SpaceMono";
+    src: url("../assets/fonts/SpaceMono.ttf") format("truetype");
+    font-display: swap;
+}

@@ -1,5 +1,9 @@
 import { useLocation } from "react-router";
 import { User, ShieldUser } from "lucide-react";
+import "../../styles/fonts.css";
+import "../../styles/global.css";
+import {SiEthereum} from "react-icons/si"
+
 
 export default function Header() {
     const location = useLocation();
@@ -14,7 +18,8 @@ export default function Header() {
     return (
         <header className="header">
             <div className="header-title">
-                <h1>Ethereum Lock Page</h1>
+                
+                <h1 className="logo"><SiEthereum size = {50} color="#627EEA"/>Ethereum Lock Page</h1>
                 {title == "User" ? (
                     <h2>
                         <User size={20}/>

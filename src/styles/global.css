@@ -1,0 +1,32 @@
+:root {
+    --font-logo: "Niamey", sans-serif;
+    --font-main: "RedHatDisplay", sans-serif;
+    --font-number: "SpaceMono", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+.logo {
+    font-family: var(--font-logo);
+}
+
+.balance,
+.token-amount,
+.wallet-address,
+.transaction-hash {
+    font-family: var(--font-number);
+}
