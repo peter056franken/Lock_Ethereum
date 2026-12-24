@@ -5,7 +5,7 @@ import LockInfo from "../components/user/LockInfo";
 import LockForm from "../components/user/LockForm";
 import TransactionMessage from "../components/user/TransactionMessage";
 import "../styles/user.css";
-import "../styles/StatCard.css";
+import "../styles/statcard.css";
 
 export default function User({ walletAddress }) {
     return <UserContent key={walletAddress || ""} walletAddress={walletAddress} />;
