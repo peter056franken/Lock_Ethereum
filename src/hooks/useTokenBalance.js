@@ -38,3 +38,4 @@ export default function useTokenBalance(walletAddress, isLoading) {
 
     return { balance, balanceError };
 }
+

@@ -1,0 +1,36 @@
+.total-card {
+    background: #151d30;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.total-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-card-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.total-card-header svg {
+    color: #818cf8;
+    width: 24px;
+    height: 24px;
+}
+
+.total-card h2 {
+    margin: 20px 0 8px;
+    color: #f1f5f9;
+    font-size: 32px;
+    overflow-wrap: anywhere;
+}
+
+.total-card span {
+    color: #94a3b8;
+    font-size: 14px;
+}

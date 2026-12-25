@@ -1,54 +1,60 @@
+import { useState, useEffect } from "react";
+import { getOwner } from "../lib/adminViem";
+import useLockedBalance from "../hooks/useLockedBalance";
+import TotalBalance from "../components/admin/TotalBalance";
+import LockPause from "../components/admin/LockPause";
+import LockEmergency from "../components/admin/LockEmergency";
+import getErrorMessage from "../utils/getErrorMessage";
+import "../styles/admin.css";
 
-import { useState } from "react";
-import {
-    excuteEmergencyTransfer,
-    excuteSetPause
-} from "../lib/adminViem";
+export default function Admin({ walletAddress }) {
+    return <AdminContent key={walletAddress || ""} walletAddress={walletAddress} />;
+}
 
-export default function Admin() {
-    const [message, setMessage] = useState("");
-    const [pauseLoading, setPauseLoading] = useState(false);
-    const [emergencyLoading, setEmergencyLoading] = useState(false)
+function AdminContent({ walletAddress }) {
+    const [owner, setOwner] = useState(null);
+    const [ownerError, setOwnerError] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
+    const { lockedBalance, lockedBalanceError } = useLockedBalance(walletAddress, isLoading);
+    const isOwner = !!walletAddress && !!owner && walletAddress.toLowerCase() === owner.toLowerCase();
 
-    async function handleSetPause() {
-        try {
-            setPauseLoading(true);
-            const result = await excuteSetPause();
-            if (result === "success") {
-                setMessage("All Pause Transaction Successfully!");
-            } else {
-                setMessage("Pause Failed!");
+    useEffect(() => {
+        if (!walletAddress) return;
+        let stopped = false;
+        async function loadOwner() {
+            try {
+                const value = await getOwner();
+                if (!stopped) setOwner(value);
+            } catch (err) {
+                if (!stopped) setOwnerError(getErrorMessage(err));
             }
-        } finally {
-            setPauseLoading(false);
         }
-    }
+        loadOwner();
+        return () => {
+            stopped = true;
+        };
+    }, [walletAddress]);
 
-    async function handleEmergencyTransfer() {
-        try {
-            setEmergencyLoading(true);
-            const result = await excuteEmergencyTransfer();
-            if (result === "success") {
-                setMessage("Emergency Transfer Successfully!");
-            } else {
-                setMessage("Emergency Transfer Failed!");
-            }
-
-        } finally {
-            setEmergencyLoading(false);
-        }
-    }
-
+    if (!walletAddress) return <p>Please connect your wallet.</p>;
     return (
-        <div>
-            <button onClick={handleSetPause} disabled={pauseLoading} >
-                {pauseLoading ? "Loading..." : "All Pause"}
-            </button>
-
-            <button onClick={handleEmergencyTransfer} disabled={emergencyLoading} >
-                {emergencyLoading ? "Loading..." : "Emergency Transfer"}
-            </button>
-            <p>{message}</p>
+        <div className="admin-page">
+            {ownerError && <p className="admin-error">{ownerError}</p>}
+            {lockedBalanceError && <p className="admin-error">{lockedBalanceError}</p>}
+            <TotalBalance totalBalance={lockedBalance} />
+            <div className="admin-actions">
+                <LockPause
+                    walletAddress={walletAddress}
+                    isOwner={isOwner}
+                    isLoading={isLoading}
+                    setIsLoading={setIsLoading}
+                />
+                <LockEmergency
+                    walletAddress={walletAddress}
+                    isOwner={isOwner}
+                    isLoading={isLoading}
+                    setIsLoading={setIsLoading}
+                />
+            </div>
         </div>
     );
 }

@@ -1,0 +1,140 @@
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #f1f5f9;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.admin-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+.admin-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.admin-page > h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.owner-status,
+.visitor-status {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.owner-status {
+    background: #22c55e15;
+    color: #4ade80;
+}
+
+.visitor-status {
+    background: #334155;
+    color: #94a3b8;
+}
+
+.admin-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-action-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: #151d30;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    transition: border-color 0.2s;
+}
+
+.admin-action-card:hover {
+    border-color: #475569;
+}
+
+.admin-action-card h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.admin-action-card p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.admin-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.pause-icon {
+    background: #f59e0b15;
+    color: #fbbf24;
+}
+
+.emergency-icon {
+    background: #ef444415;
+    color: #f87171;
+}
+
+.admin-action-card .MuiButton-root {
+    height: 48px;
+    border-radius: 10px;
+    text-transform: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.admin-action-card .MuiButton-root.Mui-disabled {
+    background: #334155;
+    color: #94a3b8;
+}
+
+.admin-action-card .MuiButton-root.MuiButton-loading {
+    color: transparent;
+}
+
+.admin-action-card .MuiButton-loadingIndicator {
+    color: white;
+}
+
+.admin-error {
+    color: #f87171;
+    background: #ef444410;
+    border: 1px solid #ef444430;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+@media (max-width: 700px) {
+    .admin-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header h1 {
+        font-size: 22px;
+    }
+}
